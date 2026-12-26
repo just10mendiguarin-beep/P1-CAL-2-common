@@ -1,0 +1,396 @@
+<title>Calculus 2 reviewer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5FBF'/%3E%3Ctext x='33' y='50' text-anchor='middle' font-size='54' font-family='Georgia,Times New Roman,serif' font-style='italic' fill='white'%3E&%238747;%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Study reviewer for MAT 076 Calculus 2, Prelim exam. Six modules on integration with the 40-item test blueprint, key formulas, worked practice problems and reveal-on-tap answers. Also called a study guide or exam review.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Light scheme only. Layout: sticky module tabs on top, one long scroll; each module = coverage strip, formula card, practice list with tap-to-reveal answers. */
+:root{
+  --bg:#EEF5FF; --grid:#D3E3F8; --surface:#FFFFFF; --ink:#14243B; --muted:#52627A; --line:#D9DEE7;
+  --accent:#1F5FBF; --accent-soft:#E4EDFA; --easy:#2F7D5B; --med:#B7791F; --hard:#B23A48;
+  --head:'Fraunces',Georgia,serif; --body:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:32px 20px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fsbtn{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+.fsbtn:focus-visible,nav.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--head);font-size:clamp(34px,6vw,52px);line-height:1.1;margin:6px 0 4px;text-wrap:balance}
+h2{font-family:var(--head);font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+p{margin:0 0 12px}
+.lede{color:var(--muted);max-width:60ch}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+nav.tabs button{flex:none;font:inherit;color:var(--ink);font-size:15px;font-weight:500;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;text-align:left}
+nav.tabs button small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.tabs button[aria-selected="true"] small{color:#E4EDFA}
+section.mod[hidden]{display:none}
+.titlerow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.blueprint{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-block:8px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+td.n,th.n{text-align:right}
+section.mod{padding-block:48px 8px;scroll-margin-top:60px}
+.cover{display:flex;flex-wrap:wrap;gap:8px 14px;margin-block:12px 20px;font-size:14px}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.dot{width:9px;height:9px;border-radius:50%}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px;min-width:0}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.fx{overflow-x:auto;padding-block:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+ol.pq{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.pq li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:0}
+.q{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.lv{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;border:1px solid currentColor}
+.lv.easy{color:var(--easy)}.lv.med{color:var(--med)}.lv.hard{color:var(--hard)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15px;padding:4px 0}
+.ans{margin-top:8px;padding:12px;background:var(--accent-soft);border-radius:10px}
+.note{font-size:15px;color:var(--muted)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:10px}
+ol.steps li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+ol.steps li::before{content:counter(st);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.sm{overflow-x:auto;min-width:0}
+.sn{font-size:15px;color:var(--muted);min-width:0}
+.sn b{color:var(--ink);font-weight:600}
+.final{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--surface);border:2px solid var(--accent);min-width:0;overflow-x:auto}
+.final b{color:var(--accent)}
+footer{padding-block:48px 64px;color:var(--muted);font-size:14px}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.brand h1{margin:6px 0 4px}
+.mark{display:flex;align-items:center;gap:8px}
+.mark svg{flex:none;max-width:100%}
+.sig{font-family:var(--head);font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap;animation:sigfade 12s linear infinite}
+@keyframes sigfade{0%{opacity:0}20%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes spinF{to{transform:rotate(360deg)}}
+@keyframes spinB{to{transform:rotate(-400deg)}}
+.gF{transform-origin:660px 290px;animation:spinF 12s linear infinite}
+.gJ{transform-origin:299px 627px;animation:spinB 12s linear infinite}
+.gM{transform-origin:1038px 608px;animation:spinB 12s linear infinite}
+@media (prefers-reduced-motion:reduce){.gF,.gJ,.gM,.sig{animation:none}.sig{opacity:1}}
+</style>
+<script>window.MathJax=window.MathJax||{tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+<header class="top"><div class="wrap">
+  <div class="toprow"><div class="eyebrow">MAT 076 · Calculus 2 · Prelim</div><button id="fs" type="button" class="fsbtn" hidden>Full screen</button></div>
+  <div class="titlerow"><div class="brand"><h1>Calculus 2 reviewer</h1><div class="mark"><svg id="gears" viewBox="0 0 1320 880" width="84" height="56" role="img" aria-label="Three meshing gears marked F, J and M"></svg><span class="sig">Engr. Mendi</span></div></div>
+</div>
+</div></header>
+
+<nav class="tabs" aria-label="Choose a module"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<main class="wrap" id="mods"></main>
+
+<script>
+const M=[
+{n:1,id:"m1",t:"Fundamentals of integration",items:"1–8",
+ lv:[["Remembering",2],["Understanding",1],["Applying",3],["Analyzing",1],["Evaluating",1]],
+ tests:["Recall the basic concepts and definitions of integration","Explain the relationship between differentiation and integration","Solve integrals using basic properties, the Power Rule and substitution","Compare definite and indefinite integrals","Evaluate the correctness of integration solutions"],
+ ideas:["F is an antiderivative of f when \\(F'(x)=f(x)\\). Any two antiderivatives differ by a constant, so the answer to an indefinite integral always carries \\(+C\\).","An indefinite integral is a family of functions. A definite integral is one number, and \\(C\\) cancels when you subtract.","Check any answer by differentiating it. You should get the integrand back.","Substitution reverses the Chain Rule: let \\(u=g(x)\\), replace \\(g'(x)\\,dx\\) with \\(du\\), integrate, then go back to \\(x\\). For a definite integral, change the limits too."],
+ fx:["\\(\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\neq-1\\)","\\(\\displaystyle\\int k\\,f(x)\\,dx=k\\int f(x)\\,dx\\)","\\(\\displaystyle\\int [f(x)\\pm g(x)]\\,dx=\\int f(x)\\,dx\\pm\\int g(x)\\,dx\\)","\\(\\displaystyle\\int_a^b f(x)\\,dx=F(b)-F(a)\\)"],
+ pq:[
+ ["easy","Find \\(\\displaystyle\\int (3x^2-4x+5)\\,dx\\).","\\(x^3-2x^2+5x+C\\)"],
+ ["med","Find \\(\\displaystyle\\int \\frac{x+1}{\\sqrt{x}}\\,dx\\). Split the fraction first.","\\(\\tfrac23x^{3/2}+2x^{1/2}+C\\)"],
+ ["med","Find \\(\\displaystyle\\int (2x+3)^5\\,dx\\).","Let \\(u=2x+3\\), \\(du=2\\,dx\\). Answer: \\(\\dfrac{(2x+3)^6}{12}+C\\)"],
+ ["med","Find \\(\\displaystyle\\int x^2\\sqrt{x^3+1}\\,dx\\).","Let \\(u=x^3+1\\), \\(x^2dx=du/3\\). Answer: \\(\\tfrac29(x^3+1)^{3/2}+C\\)"],
+ ["hard","Evaluate \\(\\displaystyle\\int_1^3(-x^2+4x-3)\\,dx\\).","\\(\\left[-\\tfrac{x^3}{3}+2x^2-3x\\right]_1^3=0-\\left(-\\tfrac43\\right)=\\tfrac43\\)"],
+ ["hard","Evaluate \\(\\displaystyle\\int_0^4\\sqrt{2x+1}\\,dx\\) using \\(u=2x+1\\).","New limits \\(u=1\\) to \\(9\\): \\(\\tfrac12\\int_1^9u^{1/2}du=\\tfrac13(27-1)=\\tfrac{26}{3}\\)"],
+ ["hard","A student writes \\(\\int x^2\\,dx=x^3+C\\). Is it correct? How can you tell?","No. Differentiating \\(x^3+C\\) gives \\(3x^2\\), not \\(x^2\\). The correct answer is \\(\\tfrac{x^3}{3}+C\\)."],
+ ["easy","True or false: \\(\\int_2^5 f(x)\\,dx\\) contains an arbitrary constant \\(C\\).","False. A definite integral is a number. The constant cancels in \\(F(b)-F(a)\\)."]]},
+{n:2,id:"m2",t:"Integrals yielding logarithmic functions",items:"9–15",
+ lv:[["Understanding",2],["Applying",2],["Analyzing",2],["Evaluating",1]],
+ tests:["Identify integrals that produce logarithmic expressions and explain why","Apply substitution to evaluate logarithmic integrals","Distinguish logarithmic-form integrals from other integrals","Analyze a rational integrand to choose a method","Evaluate the correctness of a solution"],
+ ideas:["The Power Rule fails at \\(n=-1\\). That case gives a logarithm: \\(\\int u^{-1}du=\\ln|u|+C\\).","The pattern is a fraction whose numerator is the derivative of its denominator (up to a constant). Let \\(u\\) be the denominator.","Keep the absolute value. The log of a negative number is undefined.","If the numerator has degree greater than or equal to the denominator, divide first. If the numerator is not \\(du\\), try a different method."],
+ fx:["\\(\\displaystyle\\int\\frac{du}{u}=\\ln|u|+C\\)","\\(\\displaystyle\\int\\frac{f'(x)}{f(x)}\\,dx=\\ln|f(x)|+C\\)","\\(\\displaystyle\\ln x=\\int_1^x\\frac{1}{t}\\,dt\\)"],
+ pq:[
+ ["easy","Why does \\(\\int \\dfrac{1}{x}\\,dx\\) not follow the Power Rule?","The rule divides by \\(n+1\\), which is 0 when \\(n=-1\\). The antiderivative is \\(\\ln|x|+C\\)."],
+ ["easy","Find \\(\\displaystyle\\int\\frac{3}{x}\\,dx\\).","\\(3\\ln|x|+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\frac{x}{x^2+4}\\,dx\\).","\\(u=x^2+4\\), \\(x\\,dx=du/2\\). Answer: \\(\\tfrac12\\ln(x^2+4)+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\frac{2x+3}{x^2+3x-5}\\,dx\\).","The numerator is the derivative of the denominator. Answer: \\(\\ln|x^2+3x-5|+C\\)"],
+ ["hard","Which gives a logarithm: \\(\\int\\frac{x}{x^2+1}dx\\) or \\(\\int\\frac{x}{(x^2+1)^2}dx\\)? Explain.","The first. With \\(u=x^2+1\\) it becomes \\(\\tfrac12\\int u^{-1}du\\). The second gives \\(\\tfrac12\\int u^{-2}du\\), a power."],
+ ["hard","Find \\(\\displaystyle\\int\\frac{x}{x+1}\\,dx\\). Hint: the numerator is not the derivative.","Divide: \\(\\frac{x}{x+1}=1-\\frac{1}{x+1}\\). Answer: \\(x-\\ln|x+1|+C\\)"],
+ ["hard","A student says \\(\\int_0^1\\frac{x}{x^2+1}dx=\\ln 2\\). Check it.","Wrong. The antiderivative is \\(\\tfrac12\\ln(x^2+1)\\), so the value is \\(\\tfrac12\\ln2\\approx0.347\\). The \\(\\tfrac12\\) was dropped."]]},
+{n:3,id:"m3",t:"Integrals of exponential functions",items:"16–22",
+ lv:[["Understanding",1],["Applying",3],["Evaluating",3]],
+ tests:["Explain the link between exponential and logarithmic functions","Solve basic exponential integrals","Solve exponential integrals using substitution","Assess and judge the correctness of solutions using properties"],
+ ideas:["The exponential \\(e^x\\) and \\(\\ln x\\) are inverses. Both come from the same idea: the derivative of \\(e^x\\) is \\(e^x\\).","For \\(e^{g(x)}\\), let \\(u=g(x)\\). The \\(g'(x)\\) must be present in the integrand.","For another base, \\(a^x=e^{x\\ln a}\\), so you divide by \\(\\ln a\\).","To judge a solution, differentiate it, and check the constant factor from \\(du\\)."],
+ fx:["\\(\\displaystyle\\int e^u\\,du=e^u+C\\)","\\(\\displaystyle\\int e^{ax}\\,dx=\\frac{1}{a}e^{ax}+C\\)","\\(\\displaystyle\\int a^x\\,dx=\\frac{a^x}{\\ln a}+C,\\ a>0,\\ a\\ne1\\)","\\(a^m a^n=a^{m+n},\\quad (a^m)^n=a^{mn},\\quad a^{-m}=\\frac1{a^m}\\)"],
+ pq:[
+ ["easy","Find \\(\\displaystyle\\int e^{5x}\\,dx\\).","\\(\\tfrac15e^{5x}+C\\)"],
+ ["med","Find \\(\\displaystyle\\int xe^{x^2}\\,dx\\).","\\(u=x^2\\), \\(x\\,dx=du/2\\). Answer: \\(\\tfrac12e^{x^2}+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\frac{e^{x}}{1+e^{x}}\\,dx\\).","\\(u=1+e^x\\). Answer: \\(\\ln(1+e^x)+C\\). This is a logarithm in disguise."],
+ ["med","Find \\(\\displaystyle\\int \\dfrac{e^{1/x}}{x^2}\\,dx\\).","\\(u=1/x\\), \\(du=-dx/x^2\\). Answer: \\(-e^{1/x}+C\\)"],
+ ["med","Find \\(\\displaystyle\\int 2^x\\,dx\\).","\\(\\dfrac{2^x}{\\ln 2}+C\\)"],
+ ["hard","Evaluate \\(\\displaystyle\\int_0^1e^{2x+1}\\,dx\\).","\\(\\tfrac12\\left[e^{2x+1}\\right]_0^1=\\tfrac{e^3-e}{2}\\approx8.684\\)"],
+ ["hard","A student writes \\(\\int e^{3x}dx=3e^{3x}+C\\). Judge it.","Wrong. Differentiating gives \\(9e^{3x}\\). The correct answer divides by 3: \\(\\tfrac13e^{3x}+C\\)."],
+ ["hard","Two students get \\(\\tfrac12e^{x^2}\\) and \\(\\tfrac12e^{x^2}+5\\) for \\(\\int xe^{x^2}dx\\). Who is right?","Both. Antiderivatives differ by a constant, and \\(+5\\) is just a different \\(C\\)."]]},
+{n:4,id:"m4",t:"Integrals yielding trigonometric functions",items:"23–28",
+ lv:[["Remembering",1],["Understanding",1],["Applying",1],["Analyzing",2],["Evaluating",1]],
+ tests:["Recall basic trigonometric integrals and identities","Explain how identities simplify integration","Solve basic trigonometric integrals","Analyze trigonometric integrands using identities","Evaluate indefinite integrals using the basic formulas"],
+ ideas:["Memorize the six formulas as reversed derivatives. Pairs with “co” get a minus sign.","Rewrite first: \\(\\tan^2x=\\sec^2x-1\\), or split into sine and cosine.","Odd power of sine or cosine: save one factor for \\(du\\) and convert the rest with \\(\\sin^2+\\cos^2=1\\).","Calculator in radian mode for definite integrals."],
+ fx:["\\(\\int\\cos u\\,du=\\sin u+C\\qquad\\int\\sin u\\,du=-\\cos u+C\\)","\\(\\int\\sec^2u\\,du=\\tan u+C\\qquad\\int\\csc^2u\\,du=-\\cot u+C\\)","\\(\\int\\sec u\\tan u\\,du=\\sec u+C\\qquad\\int\\csc u\\cot u\\,du=-\\csc u+C\\)","\\(\\int\\tan u\\,du=-\\ln|\\cos u|+C\\qquad\\int\\sec u\\,du=\\ln|\\sec u+\\tan u|+C\\)","\\(\\sin^2x+\\cos^2x=1,\\ \\tan^2x+1=\\sec^2x,\\ \\sin2x=2\\sin x\\cos x\\)"],
+ pq:[
+ ["easy","State \\(\\int\\sin u\\,du\\) and \\(\\int\\cos u\\,du\\).","\\(-\\cos u+C\\) and \\(\\sin u+C\\)"],
+ ["easy","Find \\(\\displaystyle\\int\\sin 3x\\,dx\\).","\\(-\\tfrac13\\cos3x+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\sin^3x\\cos x\\,dx\\).","\\(u=\\sin x\\). Answer: \\(\\tfrac14\\sin^4x+C\\)"],
+ ["hard","Find \\(\\displaystyle\\int\\tan^2x\\,dx\\).","Use \\(\\tan^2x=\\sec^2x-1\\). Answer: \\(\\tan x-x+C\\)"],
+ ["hard","Find \\(\\displaystyle\\int\\frac{\\cos^2x}{1+\\sin x}\\,dx\\).","\\(\\cos^2x=(1-\\sin x)(1+\\sin x)\\), so the integrand is \\(1-\\sin x\\). Answer: \\(x+\\cos x+C\\)"],
+ ["hard","Evaluate \\(\\displaystyle\\int_{\\pi/4}^{\\pi/3}\\frac{\\sec^2x}{\\tan x}\\,dx\\).","\\(u=\\tan x\\): \\(\\ln|\\tan x|\\) from \\(\\pi/4\\) to \\(\\pi/3\\) is \\(\\ln\\sqrt3\\approx0.549\\)"],
+ ["hard","\\(\\int\\sin x\\cos x\\,dx\\) gives \\(\\tfrac12\\sin^2x\\) with \\(u=\\sin x\\) and \\(-\\tfrac12\\cos^2x\\) with \\(u=\\cos x\\). Are both right?","Yes. \\(\\sin^2x=1-\\cos^2x\\), so they differ by the constant \\(\\tfrac12\\)."]]},
+{n:5,id:"m5",t:"Integrals yielding hyperbolic functions",items:"29–34",
+ lv:[["Understanding",2],["Applying",2],["Analyzing",1],["Evaluating",1]],
+ tests:["Explain hyperbolic functions and their integrability","Describe the hyperbolic identities used in integration","Solve basic hyperbolic integrals, including with substitution and identities","Analyze integrands using definitions and identities","Judge the method and the result"],
+ ideas:["Hyperbolic functions are built from exponentials, so they integrate the same way the trig functions do.","Signs differ from trig. \\(\\int\\sinh u\\,du=+\\cosh u\\), and \\(\\cosh^2-\\sinh^2=1\\) has a minus where trig has a plus.","Typical moves: \\(\\cosh^2x-1=\\sinh^2x\\), then \\(u=\\sinh x\\)."],
+ fx:["\\(\\sinh x=\\dfrac{e^x-e^{-x}}2,\\quad\\cosh x=\\dfrac{e^x+e^{-x}}2,\\quad\\tanh x=\\dfrac{\\sinh x}{\\cosh x}\\)","\\(\\int\\sinh u\\,du=\\cosh u+C\\qquad\\int\\cosh u\\,du=\\sinh u+C\\)","\\(\\int\\operatorname{sech}^2u\\,du=\\tanh u+C\\qquad\\int\\operatorname{csch}^2u\\,du=-\\coth u+C\\)","\\(\\int\\operatorname{sech}u\\tanh u\\,du=-\\operatorname{sech}u+C\\qquad\\int\\operatorname{csch}u\\coth u\\,du=-\\operatorname{csch}u+C\\)","\\(\\cosh^2x-\\sinh^2x=1,\\ 1-\\tanh^2x=\\operatorname{sech}^2x,\\ \\sinh2x=2\\sinh x\\cosh x\\)"],
+ pq:[
+ ["easy","Write \\(\\sinh x\\) and \\(\\cosh x\\) in terms of \\(e^x\\).","\\(\\sinh x=\\frac{e^x-e^{-x}}2,\\ \\cosh x=\\frac{e^x+e^{-x}}2\\)"],
+ ["easy","Find \\(\\displaystyle\\int\\sinh 3x\\,dx\\).","\\(\\tfrac13\\cosh3x+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\sinh x\\cosh^2x\\,dx\\).","\\(u=\\cosh x\\). Answer: \\(\\tfrac13\\cosh^3x+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\operatorname{sech}^2(2x-1)\\,dx\\).","\\(u=2x-1\\). Answer: \\(\\tfrac12\\tanh(2x-1)+C\\)"],
+ ["hard","Find \\(\\displaystyle\\int\\frac{\\cosh x}{\\cosh^2x-1}\\,dx\\).","\\(\\cosh^2x-1=\\sinh^2x\\), \\(u=\\sinh x\\). Answer: \\(-\\operatorname{csch}x+C\\)"],
+ ["hard","A student integrates \\(\\int\\tanh 2x\\,dx\\) as \\(\\operatorname{sech}^2 2x\\). Judge it.","Wrong; that is a derivative. Write \\(\\tanh2x=\\frac{\\sinh2x}{\\cosh2x}\\), \\(u=\\cosh2x\\). Answer: \\(\\tfrac12\\ln\\cosh2x+C\\)."]]},
+{n:6,id:"m6",t:"Integrals yielding inverse trigonometric functions",items:"35–40",
+ lv:[["Remembering",1],["Understanding",1],["Applying",2],["Analyzing",1],["Evaluating",1]],
+ tests:["Recall the standard inverse trigonometric integration formulas","Transform an integrand into the formula form by substitution","Solve integrals involving inverse trigonometric functions","Analyze which formula fits","Judge competing solutions"],
+ ideas:["Match the shape: \\(\\sqrt{a^2-u^2}\\) gives arcsine, \\(a^2+u^2\\) gives arctangent, \\(u\\sqrt{u^2-a^2}\\) gives arcsecant.","Name \\(a\\) and \\(u\\) first, then adjust for \\(du\\). If \\(u=kx\\), divide by \\(k\\).","If the quadratic has a middle term, complete the square first."],
+ fx:["\\(\\displaystyle\\int\\frac{du}{\\sqrt{a^2-u^2}}=\\arcsin\\frac ua+C\\)","\\(\\displaystyle\\int\\frac{du}{a^2+u^2}=\\frac1a\\arctan\\frac ua+C\\)","\\(\\displaystyle\\int\\frac{du}{u\\sqrt{u^2-a^2}}=\\frac1a\\operatorname{arcsec}\\frac{|u|}a+C\\)","\\(x^2+bx+c=\\left(x+\\tfrac b2\\right)^2+c-\\tfrac{b^2}{4}\\)"],
+ pq:[
+ ["easy","Which formula fits \\(\\int\\frac{dx}{\\sqrt{9-x^2}}\\), and what are \\(a\\) and \\(u\\)? Solve it.","Arcsine form, \\(a=3\\), \\(u=x\\). Answer: \\(\\arcsin\\frac x3+C\\)"],
+ ["easy","Find \\(\\displaystyle\\int\\frac{dx}{4+x^2}\\).","\\(a=2\\). Answer: \\(\\tfrac12\\arctan\\frac x2+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\frac{dx}{\\sqrt{4-25x^2}}\\).","\\(a=2\\), \\(u=5x\\), \\(dx=du/5\\). Answer: \\(\\tfrac15\\arcsin\\frac{5x}{2}+C\\)"],
+ ["med","Find \\(\\displaystyle\\int\\frac{dx}{x^2+4x+20}\\).","Complete the square: \\((x+2)^2+16\\). Answer: \\(\\tfrac14\\arctan\\frac{x+2}{4}+C\\)"],
+ ["hard","Find \\(\\displaystyle\\int\\frac{x\\,dx}{1+x^4}\\). Hint: choose \\(u=x^2\\).","\\(du=2x\\,dx\\). Answer: \\(\\tfrac12\\arctan(x^2)+C\\)"],
+ ["hard","Find \\(\\displaystyle\\int\\frac{dx}{x\\sqrt{x^2-16}}\\). A student answers \\(\\arcsec\\frac{|x|}{4}\\). Judge it.","The \\(\\frac1a\\) factor is missing. Correct: \\(\\tfrac14\\operatorname{arcsec}\\frac{|x|}{4}+C\\)."]]}
+];
+const SOL={
+m1:[
+{s:[["\\int(3x^2-4x+5)\\,dx=\\int3x^2dx-\\int4x\\,dx+\\int5\\,dx","<b>Sum and difference property.</b> The integral of a sum is the sum of the integrals, so split the expression into single terms."],
+["=3\\int x^2dx-4\\int x\\,dx+5\\int dx","<b>Constant multiple property.</b> Constants can be moved outside the integral sign."],
+["=3\\cdot\\frac{x^3}{3}-4\\cdot\\frac{x^2}{2}+5x","<b>Power Rule.</b> Add 1 to the exponent and divide by the new exponent. Remember \\(\\int dx=\\int x^0dx=x\\)."],
+["=x^3-2x^2+5x+C","Simplify each term. Write one \\(C\\) for the whole family of antiderivatives."]],f:"x^3-2x^2+5x+C"},
+{s:[["\\frac{x+1}{\\sqrt{x}}=\\frac{x}{x^{1/2}}+\\frac{1}{x^{1/2}}=x^{1/2}+x^{-1/2}","<b>Rewrite first.</b> The Power Rule needs powers of \\(x\\), not a fraction. Split the numerator over the denominator and use the laws of exponents."],
+["\\int\\left(x^{1/2}+x^{-1/2}\\right)dx=\\int x^{1/2}dx+\\int x^{-1/2}dx","Integrate term by term (sum property)."],
+["=\\frac{x^{3/2}}{3/2}+\\frac{x^{1/2}}{1/2}","<b>Power Rule</b> on each term: \\(\\tfrac12+1=\\tfrac32\\) and \\(-\\tfrac12+1=\\tfrac12\\)."],
+["=\\tfrac23x^{3/2}+2x^{1/2}+C","Dividing by a fraction means multiplying by its reciprocal."]],f:"\\tfrac23x^{3/2}+2x^{1/2}+C"},
+{s:[["u=2x+3,\\quad du=2\\,dx\\ \\Rightarrow\\ dx=\\tfrac12du","<b>Choose \\(u\\)</b> as the inside of the power. Its derivative is the constant 2, so we can compensate for it."],
+["\\int(2x+3)^5dx=\\tfrac12\\int u^5du","Replace \\(2x+3\\) with \\(u\\) and \\(dx\\) with \\(\\tfrac12du\\). The constant \\(\\tfrac12\\) moves outside."],
+["=\\tfrac12\\cdot\\frac{u^6}{6}=\\frac{u^6}{12}","Power Rule."],
+["=\\frac{(2x+3)^6}{12}+C","<b>Substitute back.</b> The answer must be in terms of \\(x\\), the original variable."]],f:"\\dfrac{(2x+3)^6}{12}+C"},
+{s:[["u=x^3+1,\\quad du=3x^2dx\\ \\Rightarrow\\ x^2dx=\\tfrac13du","<b>Choose \\(u\\)</b> as the inside of the radical. Its derivative \\(3x^2\\) matches the \\(x^2\\) outside, up to the constant 3."],
+["\\int x^2\\sqrt{x^3+1}\\,dx=\\tfrac13\\int u^{1/2}du","Write the radical as the power \\(\\tfrac12\\)."],
+["=\\tfrac13\\cdot\\frac{u^{3/2}}{3/2}=\\tfrac29u^{3/2}","Power Rule: \\(\\tfrac12+1=\\tfrac32\\), and \\(\\tfrac13\\cdot\\tfrac23=\\tfrac29\\)."],
+["=\\tfrac29(x^3+1)^{3/2}+C","Substitute back to \\(x\\)."]],f:"\\tfrac29(x^3+1)^{3/2}+C"},
+{s:[["\\int(-x^2+4x-3)\\,dx=-\\frac{x^3}{3}+2x^2-3x=F(x)","<b>Find an antiderivative first.</b> Use the Power Rule on each term. No \\(+C\\) is needed, since it cancels in a definite integral."],
+["F(3)=-9+18-9=0","Evaluate at the <b>upper limit</b>."],
+["F(1)=-\\tfrac13+2-3=-\\tfrac43","Evaluate at the <b>lower limit</b>."],
+["\\int_1^3=F(3)-F(1)=0-\\left(-\\tfrac43\\right)=\\tfrac43","<b>Fundamental Theorem of Calculus:</b> upper value minus lower value."]],f:"\\tfrac43"},
+{s:[["u=2x+1,\\quad du=2\\,dx\\ \\Rightarrow\\ dx=\\tfrac12du","Substitution, as in an indefinite integral."],
+["x=0\\Rightarrow u=1,\\qquad x=4\\Rightarrow u=9","<b>Change the limits</b> to \\(u\\)-values. Then there is no need to go back to \\(x\\)."],
+["\\tfrac12\\int_1^9u^{1/2}du=\\tfrac12\\left[\\tfrac23u^{3/2}\\right]_1^9=\\tfrac13\\left[u^{3/2}\\right]_1^9","Integrate with the Power Rule and keep the new limits."],
+["=\\tfrac13(27-1)=\\tfrac{26}{3}","\\(9^{3/2}=(\\sqrt9)^3=27\\) and \\(1^{3/2}=1\\)."]],f:"\\tfrac{26}{3}"},
+{s:[["\\frac{d}{dx}\\left(x^3+C\\right)=3x^2","<b>The test for any antiderivative:</b> differentiate it. You must get the integrand back."],
+["3x^2\\neq x^2","The derivative does not match, so the student's answer is incorrect. The student forgot to divide by \\(n+1=3\\)."],
+["\\int x^2dx=\\frac{x^3}{3}+C","Apply the Power Rule correctly. Check: \\(\\frac{d}{dx}\\frac{x^3}{3}=x^2\\), as required."]],f:"\\text{Incorrect. The correct answer is }\\tfrac{x^3}{3}+C"},
+{s:[["\\int_a^bf(x)\\,dx=F(b)-F(a)","<b>Fundamental Theorem of Calculus</b> for a definite integral."],
+["\\left(F(b)+C\\right)-\\left(F(a)+C\\right)=F(b)-F(a)","If you include \\(C\\), it subtracts out."],
+["\\text{The definite integral is a number.}","So the statement is <b>false</b>. Only indefinite integrals carry \\(+C\\)."]],f:"\\text{False}"}],
+m2:[
+{s:[["\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\neq-1","The Power Rule states its own restriction."],
+["n=-1\\ \\Rightarrow\\ \\frac{x^0}{0}","Putting \\(n=-1\\) means dividing by zero, which is undefined."],
+["\\frac{d}{dx}\\ln|x|=\\frac1x","We need a function whose derivative is \\(1/x\\). The natural logarithm is that function."],
+["\\int\\frac{dx}{x}=\\ln|x|+C","The absolute value makes the answer valid for \\(x<0\\) too."]],f:"\\ln|x|+C"},
+{s:[["\\int\\frac3x\\,dx=3\\int\\frac{dx}{x}","<b>Constant multiple property:</b> move the 3 outside."],
+["=3\\ln|x|+C","Use \\(\\int\\frac{du}{u}=\\ln|u|+C\\)."]],f:"3\\ln|x|+C"},
+{s:[["u=x^2+4,\\quad du=2x\\,dx\\ \\Rightarrow\\ x\\,dx=\\tfrac12du","<b>Pattern check:</b> the numerator is (a multiple of) the derivative of the denominator, so let \\(u\\) be the denominator."],
+["\\int\\frac{x}{x^2+4}\\,dx=\\tfrac12\\int\\frac{du}{u}","Substitute. The constant \\(\\tfrac12\\) moves out."],
+["=\\tfrac12\\ln|u|+C","The log formula."],
+["=\\tfrac12\\ln(x^2+4)+C","Back-substitute. Since \\(x^2+4>0\\), the absolute value is not needed."]],f:"\\tfrac12\\ln(x^2+4)+C"},
+{s:[["u=x^2+3x-5,\\quad du=(2x+3)\\,dx","<b>Check the pattern:</b> the derivative of the denominator is \\(2x+3\\), which is exactly the numerator. No constant to adjust."],
+["\\int\\frac{2x+3}{x^2+3x-5}\\,dx=\\int\\frac{du}{u}","The whole integrand is \\(du/u\\)."],
+["=\\ln|u|+C=\\ln|x^2+3x-5|+C","The denominator can be negative, so keep the absolute value."]],f:"\\ln|x^2+3x-5|+C"},
+{s:[["u=x^2+1,\\ x\\,dx=\\tfrac12du:\\quad \\int\\frac{x}{x^2+1}dx=\\tfrac12\\int u^{-1}du","<b>First integral:</b> after substitution the exponent of \\(u\\) is \\(-1\\)."],
+["=\\tfrac12\\ln(x^2+1)+C","\\(u^{-1}\\) is the special case that gives a logarithm."],
+["\\int\\frac{x}{(x^2+1)^2}dx=\\tfrac12\\int u^{-2}du=-\\frac{1}{2(x^2+1)}+C","<b>Second integral:</b> the exponent is \\(-2\\), so the Power Rule applies. No logarithm."]],f:"\\text{The first integral gives a logarithm.}"},
+{s:[["\\frac{x}{x+1}=\\frac{(x+1)-1}{x+1}=1-\\frac{1}{x+1}","<b>The numerator is not \\(du\\)</b>, and its degree equals the denominator's, so divide (or rewrite) first."],
+["\\int\\left(1-\\frac1{x+1}\\right)dx=\\int dx-\\int\\frac{dx}{x+1}","Split into two integrals."],
+["u=x+1,\\ du=dx:\\quad\\int\\frac{du}{u}=\\ln|u|","A simple substitution for the second integral."],
+["=x-\\ln|x+1|+C","Combine and back-substitute."]],f:"x-\\ln|x+1|+C"},
+{s:[["u=x^2+1,\\quad x\\,dx=\\tfrac12du","Same substitution as before."],
+["x=0\\Rightarrow u=1,\\qquad x=1\\Rightarrow u=2","<b>Change the limits.</b>"],
+["\\tfrac12\\int_1^2\\frac{du}{u}=\\tfrac12\\left[\\ln u\\right]_1^2=\\tfrac12(\\ln2-\\ln1)=\\tfrac12\\ln2","The \\(\\tfrac12\\) must stay in front. The student dropped it."],
+["\\tfrac12\\ln2\\approx0.347\\neq\\ln2","So the claim is <b>incorrect</b>."]],f:"\\tfrac12\\ln2\\approx0.347\\ \\text{(student's answer is wrong)}"}],
+m3:[
+{s:[["u=5x,\\quad du=5\\,dx\\ \\Rightarrow\\ dx=\\tfrac15du","Let \\(u\\) be the exponent."],
+["\\int e^{5x}dx=\\tfrac15\\int e^udu","Substitute; constant outside."],
+["=\\tfrac15e^u+C=\\tfrac15e^{5x}+C","\\(\\int e^udu=e^u+C\\). Then back-substitute."]],f:"\\tfrac15e^{5x}+C"},
+{s:[["u=x^2,\\quad du=2x\\,dx\\ \\Rightarrow\\ x\\,dx=\\tfrac12du","The derivative of the exponent, \\(2x\\), appears in the integrand (up to a constant)."],
+["\\int xe^{x^2}dx=\\tfrac12\\int e^udu","Substitute."],
+["=\\tfrac12e^{x^2}+C","Integrate and back-substitute."]],f:"\\tfrac12e^{x^2}+C"},
+{s:[["u=1+e^x,\\quad du=e^x\\,dx","The numerator \\(e^x\\,dx\\) is exactly \\(du\\)."],
+["\\int\\frac{e^x}{1+e^x}dx=\\int\\frac{du}{u}","This is a <b>logarithm in disguise</b>, from Module 2."],
+["=\\ln(1+e^x)+C","Since \\(1+e^x>0\\), no absolute value is needed."]],f:"\\ln(1+e^x)+C"},
+{s:[["u=\\frac1x=x^{-1},\\quad du=-x^{-2}dx\\ \\Rightarrow\\ \\frac{dx}{x^2}=-du","Let \\(u\\) be the exponent. Its derivative gives the \\(x^{-2}\\) factor, with a minus sign."],
+["\\int\\frac{e^{1/x}}{x^2}dx=-\\int e^udu","Substitute."],
+["=-e^u+C=-e^{1/x}+C","Integrate and back-substitute."]],f:"-e^{1/x}+C"},
+{s:[["2^x=e^{x\\ln2}","<b>Rewrite in base \\(e\\)</b> using \\(a=e^{\\ln a}\\)."],
+["\\int e^{(\\ln2)x}dx=\\frac{1}{\\ln2}e^{(\\ln2)x}","\\(\\ln2\\) is just a constant \\(a\\) in \\(\\int e^{ax}dx=\\frac1ae^{ax}\\)."],
+["=\\frac{2^x}{\\ln2}+C","Convert back to base 2."]],f:"\\dfrac{2^x}{\\ln2}+C"},
+{s:[["u=2x+1,\\quad du=2\\,dx","Substitute."],
+["x=0\\Rightarrow u=1,\\qquad x=1\\Rightarrow u=3","Change the limits."],
+["\\tfrac12\\int_1^3e^udu=\\tfrac12\\left[e^u\\right]_1^3","Integrate."],
+["=\\frac{e^3-e}{2}\\approx8.684","Upper minus lower. Use a calculator for the decimal value."]],f:"\\dfrac{e^3-e}{2}\\approx8.684"},
+{s:[["\\frac{d}{dx}\\left(3e^{3x}\\right)=3\\cdot3e^{3x}=9e^{3x}","<b>Differentiate the answer.</b> The Chain Rule multiplies by 3."],
+["9e^{3x}\\neq e^{3x}","It does not return the integrand, so the answer is wrong."],
+["\\int e^{3x}dx=\\tfrac13e^{3x}+C","Integration must <b>divide</b> by the inner derivative, not multiply. Check: \\(\\frac{d}{dx}\\tfrac13e^{3x}=e^{3x}\\)."]],f:"\\text{Incorrect. Correct answer: }\\tfrac13e^{3x}+C"},
+{s:[["\\frac{d}{dx}\\left(\\tfrac12e^{x^2}\\right)=\\tfrac12\\cdot2x\\,e^{x^2}=xe^{x^2}","Differentiate the first answer. It works."],
+["\\frac{d}{dx}\\left(\\tfrac12e^{x^2}+5\\right)=xe^{x^2}","The constant 5 has derivative 0, so the second answer works too."],
+["\\text{They differ by a constant.}","Antiderivatives of the same function differ only by a constant, so \\(+5\\) is just another choice of \\(C\\). <b>Both are right.</b>"]],f:"\\text{Both are correct.}"}],
+m4:[
+{s:[["\\frac{d}{du}\\sin u=\\cos u\\ \\Rightarrow\\ \\int\\cos u\\,du=\\sin u+C","<b>Reverse the derivative.</b>"],
+["\\frac{d}{du}(-\\cos u)=\\sin u\\ \\Rightarrow\\ \\int\\sin u\\,du=-\\cos u+C","Note the <b>minus sign</b>: integrals of sine and the “co” functions pick up a negative."]],f:"\\int\\sin u\\,du=-\\cos u+C,\\quad\\int\\cos u\\,du=\\sin u+C"},
+{s:[["u=3x,\\quad du=3\\,dx\\ \\Rightarrow\\ dx=\\tfrac13du","Substitute for the inner function."],
+["\\int\\sin3x\\,dx=\\tfrac13\\int\\sin u\\,du","Constant outside."],
+["=-\\tfrac13\\cos u+C=-\\tfrac13\\cos3x+C","Use the sine formula and back-substitute."]],f:"-\\tfrac13\\cos3x+C"},
+{s:[["u=\\sin x,\\quad du=\\cos x\\,dx","\\(\\cos x\\,dx\\) is exactly \\(du\\) when \\(u=\\sin x\\)."],
+["\\int\\sin^3x\\cos x\\,dx=\\int u^3du","Substitute."],
+["=\\frac{u^4}{4}+C=\\frac{\\sin^4x}{4}+C","Power Rule, then back-substitute."]],f:"\\dfrac{\\sin^4x}{4}+C"},
+{s:[["\\tan^2x=\\sec^2x-1","<b>Use an identity.</b> There is no basic formula for \\(\\tan^2\\), but \\(\\tan^2x+1=\\sec^2x\\)."],
+["\\int(\\sec^2x-1)\\,dx=\\int\\sec^2x\\,dx-\\int dx","Split."],
+["=\\tan x-x+C","\\(\\int\\sec^2u\\,du=\\tan u+C\\)."]],f:"\\tan x-x+C"},
+{s:[["\\cos^2x=1-\\sin^2x=(1-\\sin x)(1+\\sin x)","<b>Identity plus factoring:</b> \\(\\sin^2x+\\cos^2x=1\\), then difference of squares."],
+["\\frac{(1-\\sin x)(1+\\sin x)}{1+\\sin x}=1-\\sin x","Cancel the common factor."],
+["\\int(1-\\sin x)\\,dx=x-(-\\cos x)+C","\\(\\int\\sin x\\,dx=-\\cos x\\), so subtracting it gives \\(+\\cos x\\)."],
+["=x+\\cos x+C","Simplify."]],f:"x+\\cos x+C"},
+{s:[["u=\\tan x,\\quad du=\\sec^2x\\,dx","\\(\\sec^2x\\,dx\\) is \\(du\\) for \\(u=\\tan x\\)."],
+["x=\\tfrac\\pi4\\Rightarrow u=1,\\qquad x=\\tfrac\\pi3\\Rightarrow u=\\sqrt3","<b>Change the limits</b> using \\(\\tan\\frac\\pi4=1\\) and \\(\\tan\\frac\\pi3=\\sqrt3\\)."],
+["\\int_1^{\\sqrt3}\\frac{du}{u}=\\ln u\\Big|_1^{\\sqrt3}","Logarithm formula."],
+["=\\ln\\sqrt3-\\ln1=\\ln\\sqrt3\\approx0.549","\\(\\ln1=0\\). Use radian mode when evaluating on a calculator."]],f:"\\ln\\sqrt3\\approx0.549"},
+{s:[["u=\\sin x:\\ \\int\\sin x\\cos x\\,dx=\\int u\\,du=\\tfrac12\\sin^2x+C","<b>Solution A.</b> \\(du=\\cos x\\,dx\\)."],
+["u=\\cos x:\\ \\int\\sin x\\cos x\\,dx=-\\int u\\,du=-\\tfrac12\\cos^2x+C","<b>Solution B.</b> \\(du=-\\sin x\\,dx\\), so the minus sign appears."],
+["\\tfrac12\\sin^2x=\\tfrac12(1-\\cos^2x)=\\tfrac12-\\tfrac12\\cos^2x","<b>Compare</b> using \\(\\sin^2x=1-\\cos^2x\\)."],
+["\\text{They differ by the constant }\\tfrac12","The \\(\\tfrac12\\) is absorbed into \\(C\\). <b>Both are correct.</b>"]],f:"\\text{Both are correct.}"}],
+m5:[
+{s:[["\\sinh x=\\frac{e^x-e^{-x}}{2},\\qquad\\cosh x=\\frac{e^x+e^{-x}}{2}","These are the <b>definitions</b>. Everything else follows from them."],
+["\\frac{d}{dx}\\sinh x=\\frac{e^x-(-e^{-x})}{2}=\\frac{e^x+e^{-x}}{2}=\\cosh x","Differentiate term by term. This is why the integral formulas are so close to the trig ones."]],f:"\\sinh x=\\tfrac{e^x-e^{-x}}2,\\ \\cosh x=\\tfrac{e^x+e^{-x}}2"},
+{s:[["u=3x,\\quad du=3\\,dx","Substitute."],
+["\\int\\sinh3x\\,dx=\\tfrac13\\int\\sinh u\\,du","Constant outside."],
+["=\\tfrac13\\cosh u+C=\\tfrac13\\cosh3x+C","\\(\\int\\sinh u\\,du=+\\cosh u+C\\). <b>No minus sign</b>, unlike \\(\\int\\sin u\\,du\\)."]],f:"\\tfrac13\\cosh3x+C"},
+{s:[["u=\\cosh x,\\quad du=\\sinh x\\,dx","Rearrange as \\(\\cosh^2x\\,\\sinh x\\,dx\\). \\(\\sinh x\\,dx\\) is \\(du\\)."],
+["\\int u^2du=\\frac{u^3}{3}+C","Power Rule."],
+["=\\frac{\\cosh^3x}{3}+C","Back-substitute."]],f:"\\dfrac{\\cosh^3x}{3}+C"},
+{s:[["u=2x-1,\\quad du=2\\,dx\\ \\Rightarrow\\ dx=\\tfrac12du","Linear inside function."],
+["\\tfrac12\\int\\operatorname{sech}^2u\\,du=\\tfrac12\\tanh u+C","\\(\\int\\operatorname{sech}^2u\\,du=\\tanh u+C\\)."],
+["=\\tfrac12\\tanh(2x-1)+C","Back-substitute."]],f:"\\tfrac12\\tanh(2x-1)+C"},
+{s:[["\\cosh^2x-1=\\sinh^2x","<b>Identity</b> \\(\\cosh^2x-\\sinh^2x=1\\) (note the minus sign)."],
+["\\int\\frac{\\cosh x}{\\sinh^2x}dx","Rewrite the denominator."],
+["u=\\sinh x,\\ du=\\cosh x\\,dx:\\quad\\int u^{-2}du=-\\frac1u","Substitute and use the Power Rule."],
+["=-\\frac{1}{\\sinh x}+C=-\\operatorname{csch}x+C","\\(\\operatorname{csch}x=1/\\sinh x\\)."]],f:"-\\operatorname{csch}x+C"},
+{s:[["\\frac{d}{dx}\\tanh2x=2\\operatorname{sech}^22x","The student's \\(\\operatorname{sech}^22x\\) looks like a derivative, not an antiderivative. The method is mixed up."],
+["\\tanh2x=\\frac{\\sinh2x}{\\cosh2x}","<b>Use the definition</b> of tanh."],
+["u=\\cosh2x,\\ du=2\\sinh2x\\,dx:\\quad\\tfrac12\\int\\frac{du}{u}","The numerator is \\(du\\) up to the constant 2, so this is a logarithm."],
+["=\\tfrac12\\ln\\cosh2x+C","\\(\\cosh>0\\), so no absolute value is needed."]],f:"\\text{Incorrect. Correct: }\\tfrac12\\ln\\cosh2x+C"}],
+m6:[
+{s:[["\\sqrt{9-x^2}=\\sqrt{a^2-u^2}","<b>Match the form.</b> A square root of a constant minus a square means the arcsine formula."],
+["a^2=9\\Rightarrow a=3,\\quad u=x,\\quad du=dx","<b>Name \\(a\\) and \\(u\\)</b> before integrating."],
+["\\int\\frac{du}{\\sqrt{a^2-u^2}}=\\arcsin\\frac ua+C","The formula."],
+["=\\arcsin\\frac x3+C","Substitute \\(a\\) and \\(u\\)."]],f:"\\arcsin\\dfrac x3+C"},
+{s:[["4+x^2=a^2+u^2","A constant plus a square means the arctangent formula."],
+["a=2,\\quad u=x,\\quad du=dx","Name the parts."],
+["\\int\\frac{du}{a^2+u^2}=\\frac1a\\arctan\\frac ua+C","The formula has the factor \\(\\frac1a\\). Do not forget it."],
+["=\\tfrac12\\arctan\\frac x2+C","Substitute."]],f:"\\tfrac12\\arctan\\dfrac x2+C"},
+{s:[["a^2=4\\Rightarrow a=2,\\quad u^2=25x^2\\Rightarrow u=5x","<b>Name the parts.</b> Take the square root of each square."],
+["du=5\\,dx\\ \\Rightarrow\\ dx=\\tfrac15du","Find \\(du\\) from \\(u\\)."],
+["\\tfrac15\\int\\frac{du}{\\sqrt{2^2-u^2}}=\\tfrac15\\arcsin\\frac u2","Substitute and use the arcsine formula."],
+["=\\tfrac15\\arcsin\\frac{5x}{2}+C","Back-substitute."]],f:"\\tfrac15\\arcsin\\dfrac{5x}{2}+C"},
+{s:[["x^2+4x+20=(x^2+4x+4)-4+20=(x+2)^2+16","<b>Complete the square.</b> Add and subtract \\(\\left(\\tfrac42\\right)^2=4\\)."],
+["a=4,\\quad u=x+2,\\quad du=dx","Now it matches \\(a^2+u^2\\)."],
+["\\int\\frac{du}{4^2+u^2}=\\tfrac14\\arctan\\frac u4","Arctangent formula."],
+["=\\tfrac14\\arctan\\frac{x+2}{4}+C","Back-substitute."]],f:"\\tfrac14\\arctan\\dfrac{x+2}{4}+C"},
+{s:[["1+x^4=1^2+(x^2)^2","<b>Spot the hidden square.</b> \\(x^4=(x^2)^2\\)."],
+["a=1,\\quad u=x^2,\\quad du=2x\\,dx\\ \\Rightarrow\\ x\\,dx=\\tfrac12du","The numerator \\(x\\,dx\\) fits \\(du\\) up to a constant."],
+["\\tfrac12\\int\\frac{du}{1+u^2}=\\tfrac12\\arctan u","Arctangent with \\(a=1\\)."],
+["=\\tfrac12\\arctan(x^2)+C","Back-substitute."]],f:"\\tfrac12\\arctan(x^2)+C"},
+{s:[["a^2=16\\Rightarrow a=4,\\quad u=x","Match the arcsecant form \\(u\\sqrt{u^2-a^2}\\)."],
+["\\int\\frac{du}{u\\sqrt{u^2-a^2}}=\\frac1a\\operatorname{arcsec}\\frac{|u|}{a}+C","The formula includes the factor \\(\\frac1a\\)."],
+["\\frac{d}{dx}\\operatorname{arcsec}\\frac{|x|}{4}=\\frac{4}{|x|\\sqrt{x^2-16}}","<b>Check the student's answer.</b> Differentiating gives 4 times the integrand, so it is too large by a factor of 4."],
+["\\tfrac14\\operatorname{arcsec}\\frac{|x|}{4}+C","The correct answer includes \\(\\tfrac14=\\tfrac1a\\)."]],f:"\\text{Incorrect. Correct: }\\tfrac14\\operatorname{arcsec}\\dfrac{|x|}{4}+C"}]
+};
+const L={easy:"Easy",med:"Medium",hard:"Difficult"};
+const C={Remembering:"var(--easy)",Understanding:"var(--easy)",Applying:"var(--med)",Analyzing:"var(--hard)",Evaluating:"var(--hard)"};
+const tabs=document.getElementById('tabs'),mods=document.getElementById('mods');
+M.forEach(m=>{
+ tabs.insertAdjacentHTML('beforeend',`<button type="button" role="tab" id="t-${m.id}" data-m="${m.id}" aria-controls="${m.id}">Module ${m.n}<small>${m.t.replace('Integrals yielding ','').replace('Integrals of ','').replace(/^./,c=>c.toUpperCase())}</small></button>`);
+ mods.insertAdjacentHTML('beforeend',`
+ <section class="mod" id="${m.id}" role="tabpanel" aria-labelledby="t-${m.id}" hidden>
+  <div class="eyebrow">Module ${m.n} · items ${m.items}</div>
+  <h2>${m.t}</h2>
+  <div class="cover">${m.lv.map(([k,c])=>`<span class="pill"><span class="dot" style="background:${C[k]}"></span>${k} ${c}</span>`).join('')}</div>
+  <div class="grid2">
+   <div class="card"><h3>The exam tests</h3><ul>${m.tests.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+   <div class="card"><h3>Key ideas</h3><ul>${m.ideas.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  </div>
+  <div class="card"><h3>Formulas</h3>${m.fx.map(f=>`<div class="fx">${f}</div>`).join('')}</div>
+  <h3 style="margin-top:20px">Practice</h3>
+  <ol class="pq">${m.pq.map((p,i)=>`<li><div class="q"><span class="lv ${p[0]}">${L[p[0]]}</span><span>${i+1}. ${p[1]}</span></div><details><summary>Show step-by-step solution</summary><div class="ans"><ol class="steps">${SOL[m.id][i].s.map(st=>`<li><div class="sm">\\[${st[0]}\\]</div><div class="sn">${st[1]}</div></li>`).join('')}</ol><div class="final"><b>Final answer:</b> <span>\\(${SOL[m.id][i].f}\\)</span></div></div></details></li>`).join('')}</ol>
+ </section>`);
+});
+
+function show(id,push){
+ if(!M.some(m=>m.id===id)) id='m1';
+ M.forEach(m=>{document.getElementById(m.id).hidden=m.id!==id;
+  const t=document.getElementById('t-'+m.id);t.setAttribute('aria-selected',m.id===id);t.tabIndex=m.id===id?0:-1;});
+ if(push&&location.hash!=='#'+id) location.hash=id;
+ if(push!==undefined){const bar=document.querySelector('nav.tabs');window.scrollTo({top:Math.max(0,bar.offsetTop-4)});}
+ document.getElementById('t-'+id).scrollIntoView({inline:'center',block:'nearest'});
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)show(b.dataset.m,true)});
+tabs.addEventListener('keydown',e=>{const i=M.findIndex(m=>document.getElementById('t-'+m.id).getAttribute('aria-selected')==='true');
+ let j=i; if(e.key==='ArrowRight')j=(i+1)%M.length; else if(e.key==='ArrowLeft')j=(i+M.length-1)%M.length; else return;
+ e.preventDefault();show(M[j].id,true);document.getElementById('t-'+M[j].id).focus();});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1));
+const fs=document.getElementById('fs'),root=document.documentElement;
+if(root.requestFullscreen||root.webkitRequestFullscreen){fs.hidden=false;
+ const on=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ fs.addEventListener('click',()=>{try{const r=on()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(r&&r.catch)r.catch(()=>{fs.hidden=true});}catch(e){fs.hidden=true}});
+ const upd=()=>{fs.textContent=on()?'Exit full screen':'Full screen'};
+ document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);}
+
+(function(){
+ const m=26,NS='http://www.w3.org/2000/svg',svg=document.getElementById('gears');
+ const G=[{id:'F',n:20,x:660,y:290,cls:'gF'},{id:'J',n:18,x:299,y:627,cls:'gJ'},{id:'M',n:18,x:1038,y:608,cls:'gM'}];
+ const rad=g=>g.n*m/2, per=g=>2*Math.PI/g.n;
+ G[0].phi=0;
+ [G[1],G[2]].forEach(g=>{const f=G[0],a=Math.atan2(g.y-f.y,g.x-f.x);
+  const tF=(((a-f.phi)/per(f))%1+1)%1;
+  g.phi=a+Math.PI-(tF+0.5)*per(g);});
+ function path(g){const R=rad(g),Rt=R+m,Rr=R-1.25*m,p=per(g),pts=[];
+  for(let k=0;k<g.n;k++){const c=g.phi+k*p;
+   [[-0.29,Rr],[-0.15,Rt],[0.15,Rt],[0.29,Rr]].forEach(([d,r])=>{const t=c+d*p;pts.push((g.x+r*Math.cos(t)).toFixed(1)+','+(g.y+r*Math.sin(t)).toFixed(1));});}
+  return 'M'+pts.join('L')+'Z';}
+ G.forEach(g=>{const el=document.createElementNS(NS,'g');el.setAttribute('class',g.cls);
+  const pa=document.createElementNS(NS,'path');pa.setAttribute('d',path(g));pa.setAttribute('fill','none');pa.setAttribute('stroke','#2B2E34');pa.setAttribute('stroke-width','24');pa.setAttribute('stroke-linejoin','round');
+  el.appendChild(pa);svg.appendChild(el);});
+ G.forEach(g=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',g.x+(g.id==='J'?-8:0));t.setAttribute('y',g.y+95);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','290');t.setAttribute('font-weight','700');t.setAttribute('font-family','Inter,system-ui,sans-serif');t.setAttribute('fill','#2B2E34');t.textContent=g.id;svg.appendChild(t);});
+})();
+
+(function typeset(n){
+ const MJ=window.MathJax;
+ if(MJ&&MJ.typesetPromise){MJ.startup.promise.then(()=>MJ.typesetPromise()).catch(()=>{});}
+ else if((n||0)<100){setTimeout(()=>typeset((n||0)+1),150);}
+})();
+</script>
